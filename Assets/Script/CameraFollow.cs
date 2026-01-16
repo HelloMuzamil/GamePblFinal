@@ -1,19 +1,22 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    [SerializeField] Transform playerCarTransform;
-    [SerializeField] float offset = -5;
-    void Start()
+    public float offset = -5f;
+    private Transform playerCarTransform;
+
+    // 🔴 ye function pehle nahi tha
+    public void SetTarget(Transform target)
     {
-        
+        playerCarTransform = target;
     }
 
-    // Update is called once per frame
     void LateUpdate()
     {
+        if (playerCarTransform == null) return;
+
         Vector3 camerapos = transform.position;
-        camerapos.z=playerCarTransform.position.z +offset;
+        camerapos.z = playerCarTransform.position.z + offset;
         transform.position = camerapos;
     }
 }

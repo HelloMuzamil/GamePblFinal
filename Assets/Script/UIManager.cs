@@ -3,58 +3,47 @@ using TMPro;
 
 public class UIManager : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI speedText;
-    [SerializeField] TextMeshProUGUI distanceText;
-    [SerializeField] TextMeshProUGUI scoreText;
+    [SerializeField] private TextMeshProUGUI speedText;
+    [SerializeField] private TextMeshProUGUI distanceText;
+    [SerializeField] private TextMeshProUGUI scoreText;
 
-    [SerializeField] Transform carTransform;
-    [SerializeField] CarController carController;
 
-    float speed;
+
+Transform carTransform;
+    Rigidbody carRb;
+
     float distance;
     float score;
-
     Vector3 lastPos;
 
-    void Start()
+    // 🔴 RoadCarLoader se call hota hai
+    public void SetCar(GameObject car)
     {
-        if (carTransform != null)
-            lastPos = carTransform.position;
+        carTransform = car.transform;
+        carRb = car.GetComponent<Rigidbody>();
+
+        lastPos = carTransform.position;
+
+        Debug.Log("UI CONNECTED WITH: " + car.name);
     }
 
     void Update()
     {
-        if (carTransform != null)
-            DistanceCal();
+        if (carTransform == null || carRb == null) return;
 
-        if (carController != null)
-            SpeedCal();
+        // SPEED (using correct Rigidbody property)
+        float speed = Vector3.Distance(carTransform.position, lastPos) / Time.deltaTime;
+        speedText.text = Mathf.RoundToInt(speed * 3.6f) + " km/h";
 
-        ScoreCal();
-    }
-
-    // ✅ Real distance traveled
-    void DistanceCal()
-    {
+        // DISTANCE
         float delta = Vector3.Distance(carTransform.position, lastPos);
         distance += delta;
         lastPos = carTransform.position;
-
         distanceText.text = Mathf.RoundToInt(distance) + " m";
-    }
 
-    void SpeedCal()
-    {
-        speed = carController.CarSpeed();
-        speedText.text = Mathf.RoundToInt(speed) + " km/h";
-    }
-
-    // ✅ SIMPLE SCORE LOGIC
-    void ScoreCal()
-    {
-        // 1 point per meter + speed bonus
-        score = distance + (speed * 0.1f);
-
+        // SCORE
+        score = distance + speed * 0.1f;
         scoreText.text = Mathf.RoundToInt(score).ToString();
     }
+
 }
