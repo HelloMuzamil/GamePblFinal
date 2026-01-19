@@ -22,7 +22,7 @@ public class RoadCarLoader : MonoBehaviour
         );
 
         // 🔥 PLAYER TAG (VERY IMPORTANT)
-        spawnedCar.tag = "Player";
+        spawnedCar.tag = "PlayerCar";
 
         // 🔥 CAMERA FOLLOW
         if (cameraFollow != null)

@@ -2,17 +2,19 @@ using UnityEngine;
 
 public class CarSpawner : MonoBehaviour
 {
-    
+    public GameObject[] cars;
+    public CameraFollow cameraFollow;
+
     void Start()
     {
-      int currentCarIndex= PlayerPrefs.GetInt("CarIndexValue", 0);
-      Debug.Log("Spawned Car Index: " + currentCarIndex);
+        int index = PlayerPrefs.GetInt("CarIndexValue", 0);
 
-    }
+        GameObject playerCar = Instantiate(
+            cars[index],
+            transform.position,
+            Quaternion.identity
+        );
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        cameraFollow.SetTarget(playerCar.transform);
     }
 }

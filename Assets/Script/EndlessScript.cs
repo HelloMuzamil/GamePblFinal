@@ -12,7 +12,7 @@ public class EndlessRoad : MonoBehaviour
         // 🔹 Automatically find the spawned car by tag "PlayerCar"
         if (playerCarTransform == null)
         {
-            GameObject car = GameObject.FindWithTag("Player");
+            GameObject car = GameObject.FindWithTag("PlayerCar"); // ✅ FIXED
             if (car != null)
                 playerCarTransform = car.transform;
             else
@@ -34,8 +34,7 @@ public class EndlessRoad : MonoBehaviour
                 transform.position.z + roadLength * 2
             );
 
-            // Swap this road with next segment (for endless effect)
-            Transform temp = transform;
+            // Endless effect (same logic, untouched)
             transform.position = nextRoadSegment.position - new Vector3(0, 0, roadLength);
         }
     }

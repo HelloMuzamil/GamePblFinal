@@ -1,9 +1,7 @@
 ﻿using UnityEngine;
-using UnityEngine.SceneManagement; // Scene reload ke liye
 
 public class CarController : MonoBehaviour
 {
-    // ==== EXISTING VARIABLES ====
     public WheelCollider frontRightWheelCollider;
     public WheelCollider backRightWheelCollider;
     public WheelCollider frontLeftWheelCollider;
@@ -23,15 +21,25 @@ public class CarController : MonoBehaviour
     float verticalInput;
     float horizontalInput;
 
+    [SerializeField] private UIManager uiManager;
+
+    private bool isGameOver = false; // 🔥 DOUBLE CALL ROKNE KE LIYE
+
     void Start()
     {
         rigidbody = GetComponent<Rigidbody>();
         rigidbody.centerOfMass = carCenterofmasstransform.localPosition;
+        
+        // 🔥 AGAR UI MANAGER NULL HAI TO FIND KARO
+        if (uiManager == null)
+            uiManager = FindObjectOfType<UIManager>();
     }
 
     void FixedUpdate()
     {
-        GetInput();        // ✅ INPUT FIRST
+        if (isGameOver) return; // 🔥 GAME OVER HONE KE BAAD CONTROL BAND
+
+        GetInput();
         MotorForce();
         steering();
         applyBrakes();
@@ -105,19 +113,30 @@ public class CarController : MonoBehaviour
         return rigidbody.linearVelocity.magnitude * 3.6f;
     }
 
-    // ==================== COLLISION DETECTION ====================
+    // 🔥 COLLISION DETECTION - SIRF TRAFFIC SE
     private void OnCollisionEnter(Collision collision)
     {
-        // Agar car ka tag "Player" hai aur kisi bhi collider se touch hua
-        if (this.CompareTag("Player") ||
-        collision.gameObject.CompareTag("Railing"))
+        if (isGameOver) return; // Agar pehle hi game over ho gaya to skip
+
+        // 🔥 CHECK KARO KE TRAFFIC SE TAKRAYA HAI
+        if (collision.gameObject.CompareTag("Traffic"))
         {
+            Debug.Log("💥 COLLISION WITH TRAFFIC: " + collision.gameObject.name);
+            TriggerGameOver();
+        }
+    }
 
-            // Option 1: Pause the game
-            Time.timeScale = 0f;
-
-            // Option 2: Reload scene (comment above line if using this)
-            // SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    void TriggerGameOver()
+    {
+        isGameOver = true;
+        
+        if (uiManager != null)
+        {
+            uiManager.GameOver();
+        }
+        else
+        {
+            Debug.LogError("❌ UIManager NULL hai!");
         }
     }
 }

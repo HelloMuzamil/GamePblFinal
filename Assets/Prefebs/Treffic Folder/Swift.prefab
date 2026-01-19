@@ -66,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ab538ae7195606c44856fd5b28e3f9d0, type: 3}
       propertyPath: m_TagString
-      value: Player
+      value: Traffic
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

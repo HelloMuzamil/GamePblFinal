@@ -184,7 +184,6 @@ GameObject:
   - component: {fileID: 6651210194529827951}
   - component: {fileID: 4639565541444146296}
   - component: {fileID: 8887848932134501314}
-  - component: {fileID: 4958818013278263266}
   m_Layer: 0
   m_Name: Maruti800
   m_TagString: Player
@@ -267,18 +266,6 @@ MonoBehaviour:
   motorForce: 100
   steeringAngle: 20
   breakforce: 1000
---- !u!114 &4958818013278263266
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2974703424400937458}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76c3c49d0e072c44ebef7410797c369e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &3191712620821390070
 GameObject:
   m_ObjectHideFlags: 0

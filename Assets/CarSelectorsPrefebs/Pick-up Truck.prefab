@@ -122,7 +122,6 @@ GameObject:
   - component: {fileID: 1349311239247648575}
   - component: {fileID: 3882864040065341174}
   - component: {fileID: -3334508528402477870}
-  - component: {fileID: -1465538933302010946}
   m_Layer: 0
   m_Name: Pick-up Truck
   m_TagString: Player
@@ -239,18 +238,6 @@ MonoBehaviour:
   motorForce: 100
   steeringAngle: 30
   breakforce: 1000
---- !u!114 &-1465538933302010946
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1117871460582954785}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76c3c49d0e072c44ebef7410797c369e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2329586984684845204
 GameObject:
   m_ObjectHideFlags: 0
